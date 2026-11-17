@@ -17,6 +17,7 @@ import eventConfigs from "./event-configs.json" with { type: "json" };
 import versions from "./versions.json" with { type: "json" };
 import potentialCubes from "./potential-cubes.json" with { type: "json" };
 import potentialLines from "./potential-lines.json" with { type: "json" };
+import missions from "./missions.json" with { type: "json" };
 
 /**
  * Maps every class name (snake_case) to its stat type key.
@@ -203,3 +204,23 @@ export const POTENTIAL_EQUIP_CATEGORIES = {
   HEART: "Mechanical Heart",
   BADGE: "Badge",
 };
+
+/**
+ * Mission Tracker data: the mission categories (round vs. permanent), each
+ * mission's score, and the dimensional grade thresholds. The raw data lives
+ * in ./missions.json; see maple-missions.js for how it's consumed.
+ *
+ * Shape:
+ *   MISSIONS = {
+ *     grades: Array<{ grade: number, points: number, skillRefreshes: number }>,
+ *     categories: Array<{
+ *       key: string, label: string,
+ *       type: "round" | "permanent",   // round missions are wiped by "Clear Round"
+ *       missions?: Array<{ id, label, score }>,
+ *       bosses?: Array<{ name, missions: Array<{ id, label, score }> }>, // difficulties easiest → hardest
+ *     }>,
+ *   }
+ *
+ * @type {{ grades: Array<object>, categories: Array<object> }}
+ */
+export const MISSIONS = missions;

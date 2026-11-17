@@ -399,6 +399,98 @@
   .pot-detail-row + .pot-detail-row { border-top: 1px solid var(--border); }
   .pot-detail-row .pot-detail-lines { font-size: 13px; color: var(--text); line-height: 1.5; }
   .pot-detail-row .pot-detail-prob { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  /* ── mission tracker ── */
+  .mis-body { flex: 1; overflow-y: auto; padding: 16px; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+  .mis-summary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+  }
+  .mis-stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .mis-stat-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .mis-stat-value { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--text); }
+  .mis-stat-value.accent { color: var(--accent); }
+  .mis-stat-total { font-size: 13px; color: var(--text-muted); }
+  .mis-stat-sub { font-size: 11px; color: var(--text-muted); }
+  .mis-progress { height: 4px; background: var(--surface2); border-radius: 4px; overflow: hidden; margin-top: 2px; }
+  .mis-progress-fill { height: 100%; background: var(--accent); }
+  .mis-sections { display: flex; flex-direction: column; gap: 16px; }
+  .mis-section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .mis-section-header {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mis-section-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .mis-type-badge {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    border: 1px solid var(--border); color: var(--text-muted);
+  }
+  .mis-type-badge.round { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .mis-section-sub { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  /* multi-column, not grid, so missions read top-to-bottom then left-to-right */
+  .mis-grid { column-width: 210px; column-gap: 6px; padding: 12px 14px 6px; }
+  .mis-grid .mis-item { break-inside: avoid; margin-bottom: 6px; }
+  .mis-subtabs { display: flex; gap: 6px; }
+  .mis-subtab {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 14px; color: var(--text-muted); font-size: 13px; font-weight: 500;
+    transition: border-color 0.12s, color 0.12s, background 0.12s;
+  }
+  .mis-subtab:hover { opacity: 1; color: var(--text); border-color: var(--text-muted); }
+  .mis-subtab.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .mis-points-bar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .mis-points-bar strong { font-family: var(--mono); color: var(--text); font-weight: 600; }
+  .mis-points-bar .accent { color: var(--accent); }
+  .mis-points-note { font-size: 12px; color: var(--text-muted); font-style: italic; }
+  .mis-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .mis-module { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .mis-module-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mis-module-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .mis-module-level { font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
+  .mis-module-level strong { font-size: 20px; color: var(--accent); }
+  .mis-module-bonus { font-size: 13px; color: var(--text); }
+  .mis-module-bonus .mono { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+  .mis-module-track { position: relative; height: 6px; background: var(--surface2); border-radius: 6px; }
+  .mis-module-track-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 6px; }
+  .mis-module-tick { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--border); transform: translateX(-1px); }
+  .mis-module-tick.on { background: var(--text); }
+  .mis-module-controls { display: flex; gap: 6px; }
+  .mis-module-controls button { flex: 1; padding: 6px 0; font-family: var(--mono); }
+  .mis-milestones { display: flex; flex-direction: column; gap: 6px; }
+  .mis-milestone {
+    display: flex; gap: 10px; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--bg); font-size: 12px; line-height: 1.45; color: var(--text-muted);
+  }
+  .mis-milestone.unlocked { border-color: var(--accent); background: var(--accent-dim); color: var(--text); }
+  .mis-milestone-lv { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+  .mis-milestone.unlocked .mis-milestone-lv { color: var(--accent); }
+  .mis-perks { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .mis-perks-list { list-style: none; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .mis-perks-list li { font-size: 13px; color: var(--text); display: flex; gap: 10px; }
+  .mis-perks-src { flex-shrink: 0; width: 130px; color: var(--text-muted); font-size: 12px; }
+  .mis-item {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 6px; cursor: pointer; user-select: none;
+    font-size: 13px; color: var(--text-muted); background: var(--bg);
+    transition: border-color 0.12s, color 0.12s, background 0.12s;
+  }
+  .mis-item:hover { border-color: var(--text-muted); color: var(--text); }
+  .mis-item.checked { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+  .mis-item input { accent-color: var(--accent); cursor: pointer; }
+  .mis-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mis-item-score { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+  .mis-item.checked .mis-item-score { color: var(--accent); }
+  .mis-boss-list { display: flex; flex-direction: column; padding: 6px 14px 10px; }
+  .mis-boss-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; flex-wrap: wrap; }
+  .mis-boss-row + .mis-boss-row { border-top: 1px solid var(--border); }
+  .mis-boss-name { width: 170px; flex-shrink: 0; font-size: 13px; color: var(--text); }
+  .mis-boss-diffs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .mis-boss-diffs .mis-item { min-width: 120px; }
   .event-body { flex: 1; overflow-y: auto; padding: 16px; min-height: 0; }
   .event-summary {
     font-size: 13px; color: var(--text); margin-bottom: 14px;
@@ -420,6 +512,7 @@
   <button class="tab-btn" id="tabBtnEvent" onclick="showTab('event')">Event Optimizer</button>
   <button class="tab-btn" id="tabBtnReminders" onclick="showTab('reminders')">Reminders</button>
   <button class="tab-btn" id="tabBtnPotential" onclick="showTab('potential')">Potential Calculator</button>
+  <button class="tab-btn" id="tabBtnMissions" onclick="showTab('missions')">Quanah Mission Tracker</button>
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">Other Resources</div>
@@ -778,18 +871,55 @@ Boss Damage	40	3.725%
   </div>
 </div>
 
+<div class="view" id="missionsView" style="display:none">
+<div class="toolbar">
+  <span class="toolbar-title">✅ Quanah Mission Tracker</span>
+
+  <button class="btn-ghost" id="misUndoBtn" onclick="undoMissionChange()" disabled>↶ Undo</button>
+  <button class="btn-ghost" onclick="clearRoundMissionChecks()">Clear Round</button>
+  <button class="btn-ghost" onclick="resetModuleAllocations()">Reset Modules</button>
+
+  <div class="divider"></div>
+
+  <span class="input-label">Preset</span>
+  <select class="num-input" id="misPresetSelect" style="width:160px" onchange="loadMissionPreset()"></select>
+  <button class="btn-ghost" onclick="promptSaveMissionPreset()">Save Preset</button>
+  <button class="btn-ghost" onclick="promptDeleteMissionPreset()">Delete</button>
+
+  <div class="spacer"></div>
+</div>
+
+<div class="mis-body">
+  <div class="mis-summary" id="misSummary"></div>
+  <div class="mis-subtabs">
+    <button class="mis-subtab active" id="misSubtabMissions" onclick="showMissionSubtab('missions')">Missions</button>
+    <button class="mis-subtab" id="misSubtabModules" onclick="showMissionSubtab('modules')">Module Sim</button>
+  </div>
+  <div class="mis-sections" id="misSections"></div>
+  <div class="mis-sections" id="misModulesPane" style="display:none">
+    <div class="mis-points-bar" id="misPointsBar"></div>
+    <div class="mis-modules" id="misModules"></div>
+    <div class="mis-perks">
+      <div class="mis-section-header"><span class="mis-section-title">Active Perks</span></div>
+      <ul class="mis-perks-list" id="misPerks"></ul>
+    </div>
+  </div>
+</div>
+</div>
+
 <script type="module">
-import { CLASS_NAMES, CLASS_STATS, STAT_TYPES, EVENT_CONFIGS, EVENT_NAMES, POTENTIAL_CUBES, POTENTIAL_CUBE_KEYS, POTENTIAL_LINES, POTENTIAL_EQUIP_CATEGORIES } from "./maple-constants/index.js";
+import { CLASS_NAMES, CLASS_STATS, STAT_TYPES, EVENT_CONFIGS, EVENT_NAMES, POTENTIAL_CUBES, POTENTIAL_CUBE_KEYS, POTENTIAL_LINES, POTENTIAL_EQUIP_CATEGORIES, MISSIONS } from "./maple-constants/index.js";
 import { parse, splitColumns } from "./maple-parser.js";
 import { optimizeEvent, computeWeeklyIncome, estimateCurrentWeek, computeMarginalSteps } from "./maple-event-optimizer.js";
 import { computeOptionSetsHitPlan, listFamilies, familyDisplayName } from "./maple-potential-calc.js";
+import { toggleMission, clearRoundMissions, summarizeMissions, dimensionalGrade, skillInheritances, allocateModulePoints, totalAllocated, modulePerks } from "./maple-missions.js";
 
 // ── tabs + URL routing ─────────────────────────────────────────────────────
 // Each tab gets its own URL via the hash (e.g. #reminders). The hash never
 // leaves the browser, so there's no server-side path for GitHub Pages (or any
 // static host) to 404 on — a refresh or direct link always just loads
 // index.html normally, and this script picks the right tab from the hash.
-const TAB_SLUGS = { parser: "parser", event: "event-optimizer", reminders: "reminders", potential: "potential-calc" };
+const TAB_SLUGS = { parser: "parser", event: "event-optimizer", reminders: "reminders", potential: "potential-calc", missions: "quanah-mission-tracker" };
 
 function tabFromLocation() {
   const hash = window.location.hash.replace(/^#\/?/, "");
@@ -801,10 +931,12 @@ function applyTab(tab) {
   document.getElementById("eventView").style.display      = tab === "event"     ? "" : "none";
   document.getElementById("remindersView").style.display  = tab === "reminders" ? "" : "none";
   document.getElementById("potentialView").style.display  = tab === "potential" ? "" : "none";
+  document.getElementById("missionsView").style.display   = tab === "missions"  ? "" : "none";
   document.getElementById("tabBtnParser").classList.toggle("active", tab === "parser");
   document.getElementById("tabBtnEvent").classList.toggle("active", tab === "event");
   document.getElementById("tabBtnReminders").classList.toggle("active", tab === "reminders");
   document.getElementById("tabBtnPotential").classList.toggle("active", tab === "potential");
+  document.getElementById("tabBtnMissions").classList.toggle("active", tab === "missions");
   if (tab === "event") {
     reseedLinesTable();
     maybeAutoOpenHelp();
@@ -815,6 +947,9 @@ function applyTab(tab) {
   }
   if (tab === "potential") {
     initPotentialTab();
+  }
+  if (tab === "missions") {
+    initMissionsTab();
   }
 }
 
@@ -2494,6 +2629,269 @@ function initPotentialTab() {
   populatePotentialCubeSelect();
   populatePotentialPresetSelect();
   applyPotentialState(loadPotentialState());
+}
+
+// ── quanah mission tracker ───────────────────────────────────────────────────
+// State is { checked: Set of mission ids, alloc: { [moduleKey]: level } } (see
+// maple-missions.js), auto-saved to localStorage on every change. Undo is an
+// in-memory stack of prior states — every mutation (toggle, Clear Round,
+// module +/-, preset load) goes through setMissionState(), which pushes the
+// old state first. Mapae Module Points = missions completed; allocations are
+// deliberately NOT trimmed when missions get unchecked (in game, allocated
+// points carry over between runs even after round missions reset).
+const MISSIONS_STORAGE_KEY = "mapleMissionsState";
+const MISSIONS_PRESETS_KEY = "mapleMissionPresets";
+const MISSIONS_SUBTAB_KEY = "mapleMissionsSubtab";
+const MISSIONS_UNDO_LIMIT = 100;
+
+let missionState = { checked: new Set(), alloc: {} };
+let missionUndoStack = [];
+let missionsInitialized = false;
+
+/** Normalizes a stored/preset state ({ checked: string[], alloc }) into the in-memory shape. */
+function missionStateFrom(raw) {
+  return {
+    checked: new Set(Array.isArray(raw?.checked) ? raw.checked : []),
+    alloc: raw?.alloc && typeof raw.alloc === "object" ? { ...raw.alloc } : {},
+  };
+}
+function missionStateToJson(state) {
+  return { checked: [...state.checked], alloc: state.alloc };
+}
+
+function loadMissionState() {
+  try {
+    const raw = localStorage.getItem(MISSIONS_STORAGE_KEY);
+    return missionStateFrom(raw ? JSON.parse(raw) : null);
+  } catch { return missionStateFrom(null); }
+}
+function saveMissionState() {
+  try { localStorage.setItem(MISSIONS_STORAGE_KEY, JSON.stringify(missionStateToJson(missionState))); } catch {}
+}
+
+function setMissionState(next) {
+  missionUndoStack.push(missionState);
+  if (missionUndoStack.length > MISSIONS_UNDO_LIMIT) missionUndoStack.shift();
+  missionState = next;
+  saveMissionState();
+  renderMissions();
+}
+
+window.toggleMissionCheck = function (id) {
+  setMissionState({ ...missionState, checked: toggleMission(missionState.checked, MISSIONS, id) });
+};
+
+window.undoMissionChange = function () {
+  if (missionUndoStack.length === 0) return;
+  missionState = missionUndoStack.pop();
+  saveMissionState();
+  renderMissions();
+};
+
+window.clearRoundMissionChecks = function () {
+  const next = clearRoundMissions(missionState.checked, MISSIONS);
+  if (next.size === missionState.checked.size) return;
+  setMissionState({ ...missionState, checked: next });
+};
+
+window.adjustModule = function (key, delta) {
+  const available = summarizeMissions(missionState.checked, MISSIONS).count;
+  const alloc = allocateModulePoints(missionState.alloc, MISSIONS, key, delta, available);
+  if ((alloc[key] || 0) === (missionState.alloc[key] || 0)) return;
+  setMissionState({ ...missionState, alloc });
+};
+
+window.resetModuleAllocations = function () {
+  if (totalAllocated(missionState.alloc) === 0) return;
+  setMissionState({ ...missionState, alloc: {} });
+};
+
+window.showMissionSubtab = function (subtab) {
+  const onModules = subtab === "modules";
+  document.getElementById("misSections").style.display = onModules ? "none" : "";
+  document.getElementById("misModulesPane").style.display = onModules ? "" : "none";
+  document.getElementById("misSubtabMissions").classList.toggle("active", !onModules);
+  document.getElementById("misSubtabModules").classList.toggle("active", onModules);
+  try { localStorage.setItem(MISSIONS_SUBTAB_KEY, subtab); } catch {}
+};
+
+function missionItemHtml(m) {
+  const on = missionState.checked.has(m.id);
+  return `<label class="mis-item${on ? " checked" : ""}">
+    <input type="checkbox" ${on ? "checked" : ""} onchange="toggleMissionCheck('${m.id}')">
+    <span class="mis-item-label">${escapeHtml(m.label)}</span>
+    <span class="mis-item-score">${m.score.toLocaleString()}</span>
+  </label>`;
+}
+
+function renderMissions() {
+  const summary = summarizeMissions(missionState.checked, MISSIONS);
+  const { current, next, pointsToNext } = dimensionalGrade(summary.points, MISSIONS);
+  const pct = next ? ((summary.points - current.points) / (next.points - current.points)) * 100 : 100;
+  const inherit = skillInheritances(missionState.checked, MISSIONS);
+  const spent = totalAllocated(missionState.alloc);
+  const unspent = Math.max(0, summary.count - spent);
+
+  document.getElementById("misSummary").innerHTML = `
+    <div class="mis-stat">
+      <span class="mis-stat-label">Mission Score</span>
+      <span class="mis-stat-value accent">${summary.points.toLocaleString()}</span>
+    </div>
+    <div class="mis-stat">
+      <span class="mis-stat-label">Dimensional Grade</span>
+      <span class="mis-stat-value">${current.grade}</span>
+      <span class="mis-stat-sub">${next ? `${pointsToNext.toLocaleString()} to Grade ${next.grade}` : "Max grade"}</span>
+      <div class="mis-progress"><div class="mis-progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="mis-stat">
+      <span class="mis-stat-label">Skill Refreshes</span>
+      <span class="mis-stat-value">${current.skillRefreshes}</span>
+      <span class="mis-stat-sub">${next ? `${next.skillRefreshes} at Grade ${next.grade}` : "&nbsp;"}</span>
+    </div>
+    <div class="mis-stat">
+      <span class="mis-stat-label">Skill Inheritances Available</span>
+      <span class="mis-stat-value">${inherit.total}</span>
+      <span class="mis-stat-sub">${inherit.next ? `${inherit.next.total} at Inspector Lv. ${inherit.next.inspectorLevel}` : "Max"}</span>
+    </div>
+    <div class="mis-stat">
+      <span class="mis-stat-label">Mapae Module Points (Missions Completed)</span>
+      <span class="mis-stat-value">${summary.count} <span class="mis-stat-total">/ ${summary.total}</span></span>
+      <span class="mis-stat-sub">${unspent} unspent</span>
+    </div>`;
+
+  document.getElementById("misSections").innerHTML = MISSIONS.categories.map((cat) => {
+    const sub = summary.byCategory[cat.key];
+    const body = cat.bosses
+      ? `<div class="mis-boss-list">${cat.bosses.map((boss) => `
+          <div class="mis-boss-row">
+            <span class="mis-boss-name">${escapeHtml(boss.name)}</span>
+            <div class="mis-boss-diffs">${boss.missions.map(missionItemHtml).join("")}</div>
+          </div>`).join("")}</div>`
+      : `<div class="mis-grid">${cat.missions.map(missionItemHtml).join("")}</div>`;
+    return `<div class="mis-section">
+      <div class="mis-section-header">
+        <span class="mis-section-title">${escapeHtml(cat.label)}</span>
+        <span class="mis-type-badge ${cat.type}">${cat.type === "round" ? "Round" : "Permanent"}</span>
+        <span class="mis-section-sub">${sub.count}/${sub.total} · ${sub.points.toLocaleString()} / ${sub.maxPoints.toLocaleString()}</span>
+      </div>
+      ${body}
+    </div>`;
+  }).join("");
+
+  renderModuleSim(summary.count, spent, unspent);
+  document.getElementById("misUndoBtn").disabled = missionUndoStack.length === 0;
+}
+
+function renderModuleSim(available, spent, unspent) {
+  const overBy = spent - available;
+  document.getElementById("misPointsBar").innerHTML = `
+    <span>Points available <strong>${available}</strong></span>
+    <span>Spent <strong>${spent}</strong></span>
+    <span>Unspent <strong class="accent">${unspent}</strong></span>
+    ${overBy > 0 ? `<span class="mis-points-note">${overBy} more allocated than missions currently completed — allocations carry over between runs.</span>` : ""}`;
+
+  const perks = modulePerks(missionState.alloc, MISSIONS);
+  document.getElementById("misModules").innerHTML = perks.map((mod) => {
+    const ticks = mod.milestones.map((ms) =>
+      `<div class="mis-module-tick${ms.unlocked ? " on" : ""}" style="left:${(ms.level / mod.maxLevel) * 100}%"></div>`).join("");
+    const btn = (delta, label, disabled) =>
+      `<button class="btn-ghost" onclick="adjustModule('${mod.key}', ${delta})" ${disabled ? "disabled" : ""}>${label}</button>`;
+    const atMin = mod.level === 0;
+    const cantAdd = mod.level >= mod.maxLevel || unspent === 0;
+    return `<div class="mis-module">
+      <div class="mis-module-head">
+        <span class="mis-module-name">${escapeHtml(mod.label)}</span>
+        <span class="mis-module-level"><strong>${mod.level}</strong> / ${mod.maxLevel}</span>
+      </div>
+      <div class="mis-module-bonus">${escapeHtml(mod.perLevel.label)} <span class="mono">+${mod.perLevelTotal}%</span></div>
+      <div class="mis-module-track">
+        <div class="mis-module-track-fill" style="width:${(mod.level / mod.maxLevel) * 100}%"></div>
+        ${ticks}
+      </div>
+      <div class="mis-module-controls">
+        ${btn(-10, "−10", atMin)}${btn(-1, "−1", atMin)}${btn(1, "+1", cantAdd)}${btn(10, "+10", cantAdd)}
+      </div>
+      <div class="mis-milestones">${mod.milestones.map((ms) => `
+        <div class="mis-milestone${ms.unlocked ? " unlocked" : ""}">
+          <span class="mis-milestone-lv">Lv. ${ms.level}</span>
+          <span>${escapeHtml(ms.desc)}</span>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  const active = perks.flatMap((mod) => [
+    ...(mod.level > 0 ? [{ src: mod.label, text: `${mod.perLevel.label} +${mod.perLevelTotal}%` }] : []),
+    ...mod.milestones.filter((ms) => ms.unlocked).map((ms) => ({ src: `${mod.label} Lv. ${ms.level}`, text: ms.desc })),
+  ]);
+  document.getElementById("misPerks").innerHTML = active.length
+    ? active.map((p) => `<li><span class="mis-perks-src">${escapeHtml(p.src)}</span><span>${escapeHtml(p.text)}</span></li>`).join("")
+    : `<li class="mis-points-note">No points allocated yet — use + on a module above.</li>`;
+}
+
+// ── quanah mission tracker: named presets ───────────────────────────────────
+function loadMissionPresets() {
+  try {
+    const raw = localStorage.getItem(MISSIONS_PRESETS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+function saveMissionPresets(presets) {
+  try { localStorage.setItem(MISSIONS_PRESETS_KEY, JSON.stringify(presets)); } catch {}
+}
+
+function populateMissionPresetSelect(selectedName = "") {
+  const select = document.getElementById("misPresetSelect");
+  if (!select) return;
+  const names = Object.keys(loadMissionPresets()).sort((a, b) => a.localeCompare(b));
+  select.innerHTML = `<option value="">— Load preset —</option>` +
+    names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+  select.value = names.includes(selectedName) ? selectedName : "";
+}
+
+window.promptSaveMissionPreset = function () {
+  const name = prompt("Save current missions and module points as:")?.trim();
+  if (!name) return;
+
+  const presets = loadMissionPresets();
+  if (presets[name] && !confirm(`Overwrite existing preset "${name}"?`)) return;
+
+  presets[name] = missionStateToJson(missionState);
+  saveMissionPresets(presets);
+  populateMissionPresetSelect(name);
+};
+
+window.loadMissionPreset = function () {
+  const name = document.getElementById("misPresetSelect")?.value;
+  if (!name) return;
+  const preset = loadMissionPresets()[name];
+  if (!Array.isArray(preset?.checked)) return;
+
+  setMissionState(missionStateFrom(preset));
+  populateMissionPresetSelect(name);
+};
+
+window.promptDeleteMissionPreset = function () {
+  const name = document.getElementById("misPresetSelect")?.value;
+  if (!name) return;
+  if (!confirm(`Delete preset "${name}"?`)) return;
+
+  const presets = loadMissionPresets();
+  delete presets[name];
+  saveMissionPresets(presets);
+  populateMissionPresetSelect();
+};
+
+function initMissionsTab() {
+  if (!missionsInitialized) {
+    missionState = loadMissionState();
+    populateMissionPresetSelect();
+    let subtab = "missions";
+    try { subtab = localStorage.getItem(MISSIONS_SUBTAB_KEY) || "missions"; } catch {}
+    window.showMissionSubtab(subtab);
+    missionsInitialized = true;
+  }
+  renderMissions();
 }
 
 populateEventSelect();

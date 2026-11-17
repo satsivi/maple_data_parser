@@ -1,0 +1,223 @@
+{
+  "grades": [
+    { "grade": 1, "points": 0, "skillRefreshes": 10 },
+    { "grade": 2, "points": 5000, "skillRefreshes": 20 },
+    { "grade": 3, "points": 10000, "skillRefreshes": 40 },
+    { "grade": 4, "points": 17500, "skillRefreshes": 70 },
+    { "grade": 5, "points": 25000, "skillRefreshes": 100 }
+  ],
+  "skillInheritances": [
+    { "inspectorLevel": 50, "total": 1 },
+    { "inspectorLevel": 80, "total": 2 },
+    { "inspectorLevel": 100, "total": 3 }
+  ],
+  "modules": [
+    {
+      "key": "power",
+      "label": "Power Module",
+      "maxLevel": 30,
+      "perLevel": { "label": "Active Skill Appearance Rate", "pct": 5 },
+      "milestones": [
+        { "level": 10, "desc": "Attack Power & Magic ATT: +18%" },
+        { "level": 20, "desc": "Critical Damage: +12%" },
+        { "level": 30, "desc": "Skill Cooldown: -2 seconds" }
+      ]
+    },
+    {
+      "key": "survival",
+      "label": "Survival Module",
+      "maxLevel": 30,
+      "perLevel": { "label": "Passive Skill Appearance Rate", "pct": 5 },
+      "milestones": [
+        { "level": 10, "desc": "10% chance to ignore damage when attacked, including bosses and the Battlesim" },
+        { "level": 20, "desc": "4% chance to become invincible for 7 sec when attacked, including bosses and the Battlesim" },
+        { "level": 30, "desc": "10% chance to prevent HP from reaching 0 (includes boss and Battlesim)" }
+      ]
+    },
+    {
+      "key": "efficiency",
+      "label": "Efficiency Module",
+      "maxLevel": 30,
+      "perLevel": { "label": "Damage to Normal Monsters", "pct": 5 },
+      "milestones": [
+        { "level": 10, "desc": "EXP Obtained: +30%" },
+        { "level": 20, "desc": "Mesos Obtained: +30%" },
+        { "level": 30, "desc": "Item Drop Rate: +30%" }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "key": "inspector",
+      "cascade": true,
+      "label": "Inspector Level Missions",
+      "type": "round",
+      "missions": [
+        { "id": "inspector:5", "level": 5, "label": "Reach Inspector Lv. 5", "score": 50 },
+        { "id": "inspector:10", "level": 10, "label": "Reach Inspector Lv. 10", "score": 50 },
+        { "id": "inspector:15", "level": 15, "label": "Reach Inspector Lv. 15", "score": 100 },
+        { "id": "inspector:20", "level": 20, "label": "Reach Inspector Lv. 20", "score": 200 },
+        { "id": "inspector:25", "level": 25, "label": "Reach Inspector Lv. 25", "score": 300 },
+        { "id": "inspector:30", "level": 30, "label": "Reach Inspector Lv. 30", "score": 400 },
+        { "id": "inspector:35", "level": 35, "label": "Reach Inspector Lv. 35", "score": 500 },
+        { "id": "inspector:40", "level": 40, "label": "Reach Inspector Lv. 40", "score": 600 },
+        { "id": "inspector:45", "level": 45, "label": "Reach Inspector Lv. 45", "score": 700 },
+        { "id": "inspector:50", "level": 50, "label": "Reach Inspector Lv. 50", "score": 800 },
+        { "id": "inspector:55", "level": 55, "label": "Reach Inspector Lv. 55", "score": 1000 },
+        { "id": "inspector:60", "level": 60, "label": "Reach Inspector Lv. 60", "score": 1200 },
+        { "id": "inspector:65", "level": 65, "label": "Reach Inspector Lv. 65", "score": 1400 },
+        { "id": "inspector:70", "level": 70, "label": "Reach Inspector Lv. 70", "score": 1600 },
+        { "id": "inspector:75", "level": 75, "label": "Reach Inspector Lv. 75", "score": 1800 },
+        { "id": "inspector:80", "level": 80, "label": "Reach Inspector Lv. 80", "score": 2000 },
+        { "id": "inspector:85", "level": 85, "label": "Reach Inspector Lv. 85", "score": 2000 },
+        { "id": "inspector:90", "level": 90, "label": "Reach Inspector Lv. 90", "score": 2000 },
+        { "id": "inspector:95", "level": 95, "label": "Reach Inspector Lv. 95", "score": 2000 },
+        { "id": "inspector:100", "level": 100, "label": "Reach Inspector Lv. 100", "score": 2000 }
+      ]
+    },
+    {
+      "key": "battlesim",
+      "cascade": true,
+      "label": "Infinite Dungeon: Battlesim Missions",
+      "type": "round",
+      "missions": [
+        { "id": "battlesim:5", "label": "Clear Battlesim Floor 5", "score": 100 },
+        { "id": "battlesim:10", "label": "Clear Battlesim Floor 10", "score": 200 },
+        { "id": "battlesim:15", "label": "Clear Battlesim Floor 15", "score": 300 },
+        { "id": "battlesim:20", "label": "Clear Battlesim Floor 20", "score": 400 },
+        { "id": "battlesim:25", "label": "Clear Battlesim Floor 25", "score": 500 },
+        { "id": "battlesim:30", "label": "Clear Battlesim Floor 30", "score": 600 },
+        { "id": "battlesim:35", "label": "Clear Battlesim Floor 35", "score": 700 },
+        { "id": "battlesim:40", "label": "Clear Battlesim Floor 40", "score": 800 },
+        { "id": "battlesim:45", "label": "Clear Battlesim Floor 45", "score": 900 },
+        { "id": "battlesim:50", "label": "Clear Battlesim Floor 50", "score": 1000 },
+        { "id": "battlesim:55", "label": "Clear Battlesim Floor 55", "score": 1100 },
+        { "id": "battlesim:60", "label": "Clear Battlesim Floor 60", "score": 1200 },
+        { "id": "battlesim:65", "label": "Clear Battlesim Floor 65", "score": 1300 },
+        { "id": "battlesim:70", "label": "Clear Battlesim Floor 70", "score": 1400 },
+        { "id": "battlesim:75", "label": "Clear Battlesim Floor 75", "score": 1500 },
+        { "id": "battlesim:80", "label": "Clear Battlesim Floor 80", "score": 1600 },
+        { "id": "battlesim:85", "label": "Clear Battlesim Floor 85", "score": 1700 },
+        { "id": "battlesim:90", "label": "Clear Battlesim Floor 90", "score": 1800 },
+        { "id": "battlesim:95", "label": "Clear Battlesim Floor 95", "score": 1900 },
+        { "id": "battlesim:100", "label": "Clear Battlesim Floor 100", "score": 2000 },
+        { "id": "battlesim:105", "label": "Clear Battlesim Floor 105", "score": 2000 },
+        { "id": "battlesim:110", "label": "Clear Battlesim Floor 110", "score": 2000 },
+        { "id": "battlesim:115", "label": "Clear Battlesim Floor 115", "score": 2000 },
+        { "id": "battlesim:120", "label": "Clear Battlesim Floor 120", "score": 2000 },
+        { "id": "battlesim:125", "label": "Clear Battlesim Floor 125", "score": 2000 },
+        { "id": "battlesim:130", "label": "Clear Battlesim Floor 130", "score": 2000 },
+        { "id": "battlesim:135", "label": "Clear Battlesim Floor 135", "score": 2000 },
+        { "id": "battlesim:140", "label": "Clear Battlesim Floor 140", "score": 2000 },
+        { "id": "battlesim:145", "label": "Clear Battlesim Floor 145", "score": 2000 },
+        { "id": "battlesim:150", "label": "Clear Battlesim Floor 150", "score": 2000 }
+      ]
+    },
+    {
+      "key": "boss",
+      "label": "Boss Missions",
+      "type": "permanent",
+      "bosses": [
+        { "name": "Lotus", "missions": [
+          { "id": "boss:lotus:normal", "label": "Normal", "score": 50 },
+          { "id": "boss:lotus:hard", "label": "Hard", "score": 250 },
+          { "id": "boss:lotus:extreme", "label": "Extreme", "score": 1300 }
+        ] },
+        { "name": "Damien", "missions": [
+          { "id": "boss:damien:normal", "label": "Normal", "score": 50 },
+          { "id": "boss:damien:hard", "label": "Hard", "score": 250 }
+        ] },
+        { "name": "Guardian Angel Slime", "missions": [
+          { "id": "boss:slime:normal", "label": "Normal", "score": 100 },
+          { "id": "boss:slime:chaos", "label": "Chaos", "score": 400 }
+        ] },
+        { "name": "Lucid", "missions": [
+          { "id": "boss:lucid:easy", "label": "Easy", "score": 100 },
+          { "id": "boss:lucid:normal", "label": "Normal", "score": 150 },
+          { "id": "boss:lucid:hard", "label": "Hard", "score": 300 }
+        ] },
+        { "name": "Will", "missions": [
+          { "id": "boss:will:easy", "label": "Easy", "score": 150 },
+          { "id": "boss:will:normal", "label": "Normal", "score": 200 },
+          { "id": "boss:will:hard", "label": "Hard", "score": 400 }
+        ] },
+        { "name": "Gloom", "missions": [
+          { "id": "boss:gloom:normal", "label": "Normal", "score": 200 },
+          { "id": "boss:gloom:chaos", "label": "Chaos", "score": 400 }
+        ] },
+        { "name": "Darknell", "missions": [
+          { "id": "boss:darknell:normal", "label": "Normal", "score": 200 },
+          { "id": "boss:darknell:hard", "label": "Hard", "score": 500 }
+        ] },
+        { "name": "Verus Hilla", "missions": [
+          { "id": "boss:verus_hilla:normal", "label": "Normal", "score": 300 },
+          { "id": "boss:verus_hilla:hard", "label": "Hard", "score": 500 }
+        ] },
+        { "name": "Chosen Seren", "missions": [
+          { "id": "boss:seren:normal", "label": "Normal", "score": 600 },
+          { "id": "boss:seren:hard", "label": "Hard", "score": 800 },
+          { "id": "boss:seren:extreme", "label": "Extreme", "score": 2000 }
+        ] },
+        { "name": "Kalos the Guardian", "missions": [
+          { "id": "boss:kalos:easy", "label": "Easy", "score": 800 },
+          { "id": "boss:kalos:normal", "label": "Normal", "score": 1000 },
+          { "id": "boss:kalos:chaos", "label": "Chaos", "score": 2000 },
+          { "id": "boss:kalos:extreme", "label": "Extreme", "score": 2000 }
+        ] },
+        { "name": "First Adversary", "missions": [
+          { "id": "boss:adversary:easy", "label": "Easy", "score": 800 },
+          { "id": "boss:adversary:normal", "label": "Normal", "score": 1000 },
+          { "id": "boss:adversary:hard", "label": "Hard", "score": 2000 },
+          { "id": "boss:adversary:extreme", "label": "Extreme", "score": 2000 }
+        ] },
+        { "name": "Kaling", "missions": [
+          { "id": "boss:kaling:easy", "label": "Easy", "score": 1000 },
+          { "id": "boss:kaling:normal", "label": "Normal", "score": 1600 },
+          { "id": "boss:kaling:hard", "label": "Hard", "score": 2000 }
+        ] },
+        { "name": "Malefic Star", "missions": [
+          { "id": "boss:malefic_star:normal", "label": "Normal", "score": 1300 },
+          { "id": "boss:malefic_star:hard", "label": "Hard", "score": 2000 }
+        ] },
+        { "name": "Limbo", "missions": [
+          { "id": "boss:limbo:normal", "label": "Normal", "score": 2000 },
+          { "id": "boss:limbo:hard", "label": "Hard", "score": 2000 }
+        ] },
+        { "name": "Baldrix", "missions": [
+          { "id": "boss:baldrix:normal", "label": "Normal", "score": 2000 },
+          { "id": "boss:baldrix:hard", "label": "Hard", "score": 2000 }
+        ] },
+        { "name": "Jupiter", "missions": [
+          { "id": "boss:jupiter:normal", "label": "Normal", "score": 2000 }
+        ] }
+      ]
+    },
+    {
+      "key": "starforce",
+      "label": "Star Force Missions",
+      "type": "permanent",
+      "missions": [
+        { "id": "starforce:5", "label": "Reach 5 Star Force", "score": 50 },
+        { "id": "starforce:8", "label": "Reach 8 Star Force", "score": 50 },
+        { "id": "starforce:10", "label": "Reach 10 Star Force", "score": 100 },
+        { "id": "starforce:12", "label": "Reach 12 Star Force", "score": 100 },
+        { "id": "starforce:15", "label": "Reach 15 Star Force", "score": 150 },
+        { "id": "starforce:16", "label": "Reach 16 Star Force", "score": 150 },
+        { "id": "starforce:17", "label": "Reach 17 Star Force", "score": 150 },
+        { "id": "starforce:18", "label": "Reach 18 Star Force", "score": 200 },
+        { "id": "starforce:19", "label": "Reach 19 Star Force", "score": 200 },
+        { "id": "starforce:20", "label": "Reach 20 Star Force", "score": 300 },
+        { "id": "starforce:21", "label": "Reach 21 Star Force", "score": 400 },
+        { "id": "starforce:22", "label": "Reach 22 Star Force", "score": 600 },
+        { "id": "starforce:23", "label": "Reach 23 Star Force", "score": 900 },
+        { "id": "starforce:24", "label": "Reach 24 Star Force", "score": 1200 },
+        { "id": "starforce:25", "label": "Reach 25 Star Force", "score": 1200 },
+        { "id": "starforce:26", "label": "Reach 26 Star Force", "score": 1200 },
+        { "id": "starforce:27", "label": "Reach 27 Star Force", "score": 1500 },
+        { "id": "starforce:28", "label": "Reach 28 Star Force", "score": 1800 },
+        { "id": "starforce:29", "label": "Reach 29 Star Force", "score": 2000 },
+        { "id": "starforce:30", "label": "Reach 30 Star Force", "score": 2000 }
+      ]
+    }
+  ]
+}
